@@ -1,0 +1,13 @@
+metrics_to_run:
+  - expense_policy_compliance
+  - workflow_routing_check
+
+thresholds:
+  expense_policy_compliance: 0.85
+  workflow_routing_check: 1.0
+
+custom_metrics:
+  - name: expense_policy_compliance
+    custom_function_file: expense_judge.py
+  - name: workflow_routing_check
+    custom_function_file: routing_check.py

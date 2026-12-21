@@ -21,11 +21,11 @@ WORKDIR /code
 
 RUN useradd --create-home --uid 10001 appuser
 
-COPY ./pyproject.toml ./README.md ./uv.lock* ./
+COPY --chown=appuser:appuser ./pyproject.toml ./README.md ./uv.lock* ./
 
-COPY ./app ./app
+COPY --chown=appuser:appuser ./app ./app
 
-RUN uv sync --frozen
+RUN uv sync --frozen && chmod -R a+rX /code
 
 ENV PATH="/code/.venv/bin:$PATH"
 
